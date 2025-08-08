@@ -54,9 +54,15 @@ your-project/
 ```html
 <view class="my_icon_home"></view>
 <view class="my_icon_user"></view>
+<view class="my_icon_member"></view>
 <view class="my_icon_settings"></view>
 <view class="my_icon_search"></view>
 ```
+
+**注意：** SVG文件名会自动转换为CSS类名，使用 `my_icon_` 前缀
+- `home.svg` → `my_icon_home`
+- `user.svg` → `my_icon_user`
+- `member.svg` → `my_icon_member`
 
 ## 注意事项
 

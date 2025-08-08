@@ -109,9 +109,12 @@ function generateWXSS(base64Font) {
   // 移除不必要的样式块，只保留图标类定义
   cssContent = cssContent.replace(/\[class\^="myicon-"\],\s*\[class\*=" myicon-"\]\s*\{[\s\S]*?\}/g, '');
   
-  // 提取图标类定义（.icon-name::before { content: "..." }）
+  // 提取图标类定义并替换前缀
   const iconClasses = cssContent.match(/\.\w+-\w+::before\s*{[^}]*}/g) || [];
-  const iconCss = iconClasses.join('\n\n');
+  const iconCss = iconClasses.map(iconClass => {
+    // 将 myicon- 前缀替换为 my_icon_
+    return iconClass.replace(/\.myicon-(\w+)::before/g, '.my_icon_$1::before');
+  }).join('\n\n');
   
   // 构建小程序专用CSS
   const wxss = `
