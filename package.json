@@ -1,15 +1,25 @@
 {
   "name": "generateicon",
   "version": "1.0.0",
+  "description": "Generate icon fonts from SVG files for WeChat Mini Program",
+  "main": "scripts/icon-builder.js",
   "type": "module",
+  "bin": {
+    "generate": "./scripts/icon-builder.js"
+  },
   "scripts": {
     "build-icons": "node scripts/icon-builder.js",
     "start": "node scripts/icon-builder.js"
   },
   "author": "",
   "license": "ISC",
-  "description": "",
-  "devDependencies": {
+  "keywords": [
+    "icon-font",
+    "svg",
+    "wechat-miniprogram",
+    "font-generator"
+  ],
+  "dependencies": {
     "svgo": "^4.0.0",
     "svgtofont": "^6.3.2"
   }

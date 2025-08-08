@@ -1,17 +1,22 @@
+#!/usr/bin/env node
+
 import { createRequire } from 'module';
 const require = createRequire(import.meta.url);
 const fs = require('fs');
 const path = require('path');
 const { optimize } = require('svgo');
 
+// 获取当前工作目录
+const currentDir = process.cwd();
+
 // 配置参数
 const CONFIG = {
-  svgDir: path.resolve('./src/svgs'),
-  newSvgDir: path.resolve('./src/newSvgs'),
-  outputDir: path.resolve('./dist/icons'),
+  svgDir: path.resolve(currentDir, './svgs'),
+  newSvgDir: path.resolve(currentDir, './svgs-optimized'),
+  outputDir: path.resolve(currentDir, './dist/icons'),
   fontName: 'myicon',
   classPrefix: 'my_icon_',
-  targetFile: path.resolve('./styles/icon.wxss'),
+  targetFile: path.resolve(currentDir, './icon.wxss'),
   // 自定义SVGO配置 (优化SVG)
   svgoConfig: {
     plugins: [
@@ -57,21 +62,36 @@ const CONFIG = {
 
 // 1. 优化所有SVG文件并保存到新目录
 function optimizeSVGs() {
+  // 检查SVG目录是否存在
+  if (!fs.existsSync(CONFIG.svgDir)) {
+    console.error(`❌ 错误: 找不到 svgs 目录: ${CONFIG.svgDir}`);
+    console.log(`💡 请确保当前目录下有 svgs 文件夹，并包含SVG文件`);
+    process.exit(1);
+  }
+  
   // 确保新目录存在
   if (!fs.existsSync(CONFIG.newSvgDir)) {
     fs.mkdirSync(CONFIG.newSvgDir, { recursive: true });
   }
   
   const files = fs.readdirSync(CONFIG.svgDir);
-  files.forEach(file => {
-    if (path.extname(file) === '.svg') {
-      const sourcePath = path.join(CONFIG.svgDir, file);
-      const targetPath = path.join(CONFIG.newSvgDir, file);
-      const data = fs.readFileSync(sourcePath, 'utf8');
-      const result = optimize(data, CONFIG.svgoConfig);
-      fs.writeFileSync(targetPath, result.data);
-      console.log(`✅ 优化并保存: ${file}`);
-    }
+  const svgFiles = files.filter(file => path.extname(file) === '.svg');
+  
+  if (svgFiles.length === 0) {
+    console.error(`❌ 错误: 在 ${CONFIG.svgDir} 目录中没有找到SVG文件`);
+    console.log(`💡 请将SVG图标文件放入 svgs 目录中`);
+    process.exit(1);
+  }
+  
+  console.log(`📁 找到 ${svgFiles.length} 个SVG文件`);
+  
+  svgFiles.forEach(file => {
+    const sourcePath = path.join(CONFIG.svgDir, file);
+    const targetPath = path.join(CONFIG.newSvgDir, file);
+    const data = fs.readFileSync(sourcePath, 'utf8');
+    const result = optimize(data, CONFIG.svgoConfig);
+    fs.writeFileSync(targetPath, result.data);
+    console.log(`✅ 优化并保存: ${file}`);
   });
 }
 
@@ -126,6 +146,11 @@ ${iconCss}
 // 主执行函数
 async function main() {
   try {
+    console.log('🎨 图标字体生成器');
+    console.log(`📂 工作目录: ${currentDir}`);
+    console.log(`📁 SVG目录: ${CONFIG.svgDir}`);
+    console.log('');
+    
     console.log('🔄 开始优化 SVG 文件...');
     optimizeSVGs();
     
@@ -171,7 +196,14 @@ async function main() {
     console.log('🔄 生成小程序样式文件...');
     generateWXSS(base64Font);
     
-    console.log('✨ 所有操作已完成！');
+    console.log('');
+    console.log('✨ 图标字体生成完成！');
+    console.log(`📄 样式文件: ${CONFIG.targetFile}`);
+    console.log(`📁 字体文件: ${CONFIG.outputDir}`);
+    console.log('');
+    console.log('💡 使用方法:');
+    console.log('   1. 在小程序中引入 icon.wxss 文件');
+    console.log('   2. 使用 <view class="my_icon_图标名"></view> 显示图标');
   } catch (error) {
     console.error('❌ 构建失败:', error);
     process.exit(1);
