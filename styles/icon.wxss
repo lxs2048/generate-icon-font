@@ -1,0 +1,22 @@
+[class^="my_icon_"], 
+[class*=" my_icon_"] {
+  font-family: "myicon" !important;
+  speak: never;
+  font-style: normal;
+  font-weight: normal;
+  font-variant: normal;
+  text-transform: none;
+  line-height: 1;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.myicon-member::before { content: "\ea01"; }
+
+@font-face {
+  font-family: "myicon";
+  src: url('data:font/woff2;charset=utf-8;base64,d09GMgABAAAAAAMAAAsAAAAABtQAAAK0AAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHFQGYACCcAqCOIIEATYCJAMICwYABCAFg34HMBvXBRGVk3FkXyRkcnQWExZD7Io68Qx+ktuovSV4/vPv331m5uIbFcwKDqsvVnGVlZquoPtiVO6JSqqf5e1EG+NDNFoUupQFhej9h1AFkZ7sSmmUq0blAmBtM5SsUCxJPPhf/kZvrF565RMGTqdb3wPeA9DuPTrM8o+B/YuBXKGAwpxTCa/LxHYAX7gFAQIpogHV1tE5SOjc8IoFEjFQs0CZKXPTk8O4uhODQcRFsOdulS9bYYFap24BNqafl/cUiwIKS4Nyeifax7j3RbhKX2CZaTmzBtMVYAEayLsytQyOB7vRSB9dE2g0pKDSIPBF/P5YjVz1n4fYoPRgAJLBfE6skP1Uv6kAMIADLAcWVrnACaH7tF0ft1h56lL0IMe4ZuyE6MTBmPFzk6zYRZLe0Zih42PCuEn9k4eix3gXTyEuAob4Fb3ExcDgqbO9A92s9SeD/Jqiysfm4P052LSTNb8PNX7/eAOe74VnhomhuPT5kT6oPxuLDv8Thb8P9byPN6J3eowG37KbKHr5GN+jtx6tJO8xGphZ3V7Swyfpa/jqtCp+jZhAE+TWT/TKL30SvutPr7dQ998N+jr7+Hyz5pQ5zwzuszIJzGHHeE++Y5bOGhFKzbocp48fyB7wkzmc+2tr/rN0UDjYJV/n4hCAhhwFWQSRwLdZnAYokFxydgcRxRAaMRZCMFMCUoSyAtIEswE05M2QRSz7IZtgzkGBLOLWFUFkSKRXn2iovdDfRbHKin0/5BHhgm1eG++4sCErQQv6gfH3u4gDx1ThpCZYCkFnSmhkDiL9WBbX9+PZUJ3qEw21F/q7KNbryvgf8nAZ0mDY5nUUvIRtBlYJWr52ToHx97uIA+foqUJ4rmLM9JdCmrD3T0poZA4r/P1YGM/NFc7niuu31AIEQjIlPE5jz49XjTxN') format('woff2');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}

@@ -1,0 +1,16 @@
+{
+  "name": "generateicon",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "build-icons": "node scripts/icon-builder.js",
+    "start": "node scripts/icon-builder.js"
+  },
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "devDependencies": {
+    "svgo": "^4.0.0",
+    "svgtofont": "^6.3.2"
+  }
+}
